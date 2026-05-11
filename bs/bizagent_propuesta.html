@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BizAgent — Ficha Propuesta</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1814;
+        --ink2: #4a4740;
+        --ink3: #8a8780;
+        --paper: #f5f2ec;
+        --paper2: #edeae2;
+        --paper3: #e2dfd6;
+        --accent: #2d5a3d;
+        --accent2: #4a8c5c;
+        --accent-light: #e8f2eb;
+        --purple: #3d2d6e;
+        --purple-light: #ede9f8;
+        --amber: #7a4a0a;
+        --amber-light: #fdf0dc;
+        --rule: rgba(26, 24, 20, 0.12);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 60px 48px 80px;
+      }
+
+      /* Header */
+      .doc-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 48px;
+      }
+      .doc-meta {
+        font-size: 11px;
+        color: var(--ink3);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        line-height: 1.8;
+      }
+      .doc-stamp {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: 1px solid var(--ink);
+        padding: 4px 10px;
+        color: var(--ink2);
+      }
+
+      /* Hero */
+      .hero {
+        margin-bottom: 52px;
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: 52px;
+        line-height: 1.05;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-tagline {
+        font-size: 16px;
+        color: var(--ink2);
+        max-width: 560px;
+        line-height: 1.65;
+        margin-top: 16px;
+        font-weight: 300;
+      }
+      .hero-tagline strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      /* Section titles */
+      .section {
+        margin-bottom: 48px;
+      }
+      .section-label {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink3);
+        font-weight: 500;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 0.5px;
+        background: var(--rule);
+      }
+      h2 {
+        font-family: "DM Serif Display", serif;
+        font-size: 26px;
+        color: var(--ink);
+        margin-bottom: 16px;
+        font-weight: 400;
+      }
+
+      /* Concepto central */
+      .concept-block {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 32px 36px;
+        margin-bottom: 24px;
+        position: relative;
+      }
+      .concept-block p {
+        font-size: 15px;
+        line-height: 1.75;
+        font-weight: 300;
+      }
+      .concept-block strong {
+        font-weight: 500;
+        color: #c8f5d4;
+      }
+      .concept-tag {
+        position: absolute;
+        top: -1px;
+        right: 28px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: var(--accent);
+        color: #fff;
+        padding: 4px 10px;
+      }
+
+      /* Grid 2 y 3 */
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--paper2);
+        border: 0.5px solid var(--rule);
+        padding: 20px 22px;
+      }
+      .card-title {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .card p {
+        font-size: 13px;
+        color: var(--ink2);
+        line-height: 1.6;
+        font-weight: 300;
+      }
+      .card-accent {
+        border-top: 2px solid var(--accent);
+      }
+      .card-purple {
+        border-top: 2px solid var(--purple);
+      }
+      .card-amber {
+        border-top: 2px solid var(--amber);
+      }
+
+      /* Canal modes */
+      .canal {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0;
+        border: 0.5px solid var(--rule);
+        margin-bottom: 8px;
+      }
+      .canal-item {
+        padding: 22px 24px;
+        border-right: 0.5px solid var(--rule);
+      }
+      .canal-item:last-child {
+        border-right: none;
+      }
+      .canal-num {
+        font-family: "DM Serif Display", serif;
+        font-size: 36px;
+        color: var(--paper3);
+        margin-bottom: 8px;
+        line-height: 1;
+      }
+      .canal-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .canal-desc {
+        font-size: 12px;
+        color: var(--ink2);
+        line-height: 1.5;
+        font-weight: 300;
+      }
+      .canal-badge {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        font-weight: 500;
+      }
+      .badge-base {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+      .badge-alt {
+        background: var(--purple-light);
+        color: var(--purple);
+      }
+      .badge-prem {
+        background: var(--amber-light);
+        color: var(--amber);
+      }
+
+      /* Roadmap */
+      .phase {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 0;
+        margin-bottom: 2px;
+      }
+      .phase-left {
+        padding: 20px 24px;
+        background: var(--paper2);
+        border-right: 2px solid var(--rule);
+      }
+      .phase-num {
+        font-family: "DM Serif Display", serif;
+        font-size: 13px;
+        color: var(--ink3);
+        margin-bottom: 4px;
+      }
+      .phase-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        line-height: 1.4;
+      }
+      .phase-time {
+        font-size: 10px;
+        color: var(--ink3);
+        margin-top: 6px;
+        letter-spacing: 0.04em;
+      }
+      .phase-right {
+        padding: 20px 24px;
+        background: var(--paper2);
+      }
+      .phase-right ul {
+        padding-left: 14px;
+      }
+      .phase-right li {
+        font-size: 12px;
+        color: var(--ink2);
+        line-height: 1.8;
+        font-weight: 300;
+      }
+      .phase.ph1 .phase-left {
+        border-right-color: var(--purple);
+      }
+      .phase.ph2 .phase-left {
+        border-right-color: var(--accent);
+      }
+      .phase.ph3 .phase-left {
+        border-right-color: var(--amber);
+      }
+      .phase-gap {
+        height: 8px;
+      }
+
+      /* Pricing */
+      .pricing {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0;
+        border: 0.5px solid var(--rule);
+      }
+      .price-col {
+        padding: 24px 22px;
+        border-right: 0.5px solid var(--rule);
+      }
+      .price-col:last-child {
+        border-right: none;
+      }
+      .price-col.featured {
+        background: var(--ink);
+      }
+      .price-col.featured .price-name {
+        color: var(--paper);
+      }
+      .price-col.featured .price-amount {
+        color: #c8f5d4;
+      }
+      .price-col.featured .price-desc {
+        color: rgba(245, 242, 236, 0.6);
+      }
+      .price-col.featured li {
+        color: rgba(245, 242, 236, 0.8);
+      }
+      .price-col.featured li::marker {
+        color: #c8f5d4;
+      }
+      .price-name {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink3);
+        margin-bottom: 10px;
+      }
+      .price-amount {
+        font-family: "DM Serif Display", serif;
+        font-size: 38px;
+        color: var(--ink);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .price-period {
+        font-size: 11px;
+        color: var(--ink3);
+        margin-bottom: 14px;
+      }
+      .price-desc {
+        font-size: 12px;
+        color: var(--ink2);
+        margin-bottom: 16px;
+        font-weight: 300;
+        line-height: 1.5;
+        border-top: 0.5px solid var(--rule);
+        padding-top: 14px;
+      }
+      .price-col.featured .price-desc {
+        border-top-color: rgba(255, 255, 255, 0.15);
+      }
+      .price-col ul {
+        padding-left: 14px;
+      }
+      .price-col li {
+        font-size: 12px;
+        color: var(--ink2);
+        line-height: 1.8;
+        font-weight: 300;
+      }
+
+      /* Tags inline */
+      .tag {
+        display: inline-block;
+        font-size: 10px;
+        padding: 2px 8px;
+        border: 0.5px solid currentColor;
+        margin: 2px 3px 2px 0;
+        letter-spacing: 0.04em;
+      }
+      .tag.gr {
+        color: var(--accent);
+      }
+      .tag.pu {
+        color: var(--purple);
+      }
+      .tag.am {
+        color: var(--amber);
+      }
+
+      /* Clientes */
+      .client-row {
+        display: grid;
+        grid-template-columns: 160px 1fr auto;
+        align-items: baseline;
+        padding: 12px 0;
+        border-bottom: 0.5px solid var(--rule);
+        gap: 20px;
+      }
+      .client-row:first-child {
+        border-top: 0.5px solid var(--rule);
+      }
+      .client-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .client-desc {
+        font-size: 12px;
+        color: var(--ink2);
+        font-weight: 300;
+        line-height: 1.5;
+      }
+      .client-tags {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      /* Métricas */
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0;
+        border: 0.5px solid var(--rule);
+        margin-bottom: 24px;
+      }
+      .metric-item {
+        padding: 22px 24px;
+        border-right: 0.5px solid var(--rule);
+      }
+      .metric-item:last-child {
+        border-right: none;
+      }
+      .metric-value {
+        font-family: "DM Serif Display", serif;
+        font-size: 34px;
+        color: var(--ink);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .metric-label {
+        font-size: 11px;
+        color: var(--ink3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* Riesgos */
+      .risk-row {
+        padding: 14px 0;
+        border-bottom: 0.5px solid var(--rule);
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 20px;
+        align-items: baseline;
+      }
+      .risk-row:first-child {
+        border-top: 0.5px solid var(--rule);
+      }
+      .risk-title {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .risk-desc {
+        font-size: 12px;
+        color: var(--ink2);
+        font-weight: 300;
+        line-height: 1.6;
+      }
+
+      /* CTA final */
+      .cta-block {
+        background: var(--accent-light);
+        border-left: 3px solid var(--accent);
+        padding: 24px 28px;
+        margin-top: 48px;
+      }
+      .cta-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 20px;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .cta-block p {
+        font-size: 13px;
+        color: var(--ink2);
+        line-height: 1.65;
+        font-weight: 300;
+      }
+
+      /* Footer */
+      .doc-footer {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 0.5px solid var(--rule);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .doc-footer span {
+        font-size: 10px;
+        color: var(--ink3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .page {
+          padding: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Cabecera del documento -->
+      <div class="doc-header">
+        <div class="doc-meta">
+          Documento de propuesta &amp; brainstorming<br />
+          Revisión 1.2 &nbsp;·&nbsp; 2025<br />
+          Confidencial — uso interno
+        </div>
+        <div class="doc-stamp">Borrador ejecutivo</div>
+      </div>
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-eyebrow">Producto · IA para negocios locales</div>
+        <h1>Biz<em>Agent</em></h1>
+        <p class="hero-tagline">
+          Un agente de IA que actúa como
+          <strong>recepcionista, filtro de leads y gestor de reputación</strong>
+          para el negocio local — disponible desde una micro-página tipo
+          Linktree, desde la web del cliente, o desde WhatsApp como canal
+          premium opcional. Aprende del día a día del negocio y puede operar en
+          modo asistido o autónomo según el nivel de confianza del usuario.
+        </p>
+      </div>
+
+      <!-- Concepto -->
+      <div class="section">
+        <div class="section-label">01 &nbsp; Concepto central</div>
+        <div class="concept-block">
+          <div class="concept-tag">Insight</div>
+          <p>
+            Claude Code para empresas: un agente AI con skills,
+            hooks y contexto de la empresa.
+            <br><strong>BizAgent traslada ese paradigma a negocios locales</strong>,
+            donde el punto “terminal” es un sistema multi-interfaz compuesto por una
+            micro-página tipo Linktree, chat web embebido para tu página y,
+            opcionalmente, WhatsApp como canal premium. <br /><br />
+            El sistema no solo responde:
+            <strong>aprende del día a día del negocio</strong>, sugiere acciones
+            y, si el usuario lo permite, ejecuta automáticamente tareas como
+            responder clientes, agendar citas o pedir reseñas. En modo inicial
+            sugerido es asistido (human-in-the-loop) y puede pasar a modo
+            autónomo con confirmación previa. <br /><br />
+            WhatsApp como add-on opcional. El núcleo es la plataforma web
+            personalizada, con capacidades altas capacidades de asutomatización
+            (aprendizaje y respuesta) compartidas en multiples canales.
+          </p>
+        </div>
+
+        <div class="grid2">
+          <div class="card card-accent">
+            <div class="card-title">Qué hace el agente</div>
+            <p>
+              Responde preguntas frecuentes con contexto del negocio. Captura y
+              clasifica leads. Sugiere respuestas al propietario en tiempo real
+              y permite envío con un solo clic. Cuando el usuario lo habilita,
+              puede responder automáticamente dentro de límites definidos.
+              Agenda citas, solicita reseñas y detecta oportunidades de venta.
+            </p>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-title">Modelo de interacción (clave)</div>
+            <p>
+              El sistema funciona en dos modos:
+              <strong>modo asistido</strong> (por defecto), donde el usuario
+              aprueba cada respuesta, y <strong>modo automático</strong>, donde
+              el agente responde directamente bajo reglas de seguridad. Esto
+              permite probar y entrenar la herramienta, mejorando la
+              operatividad desde el primer momento, sin perder la seguridad de
+              una atención de calidad.
+            </p>
+          </div>
+        </div>
+
+       
+      </div>
+
+      <!-- Canales -->
+      <div class="section">
+        <div class="section-label">02 &nbsp; Modos de despliegue</div>
+
+        <div class="canal">
+          <div class="canal-item">
+            <div class="canal-num">01</div>
+            <div class="canal-title">Micro-página tipo Linktree</div>
+            <div class="canal-desc">
+              Este es el punto de entrada principal del sistema. Cada negocio
+              obtiene una página tipo Linktree con enlaces (Instagram, WhatsApp,
+              reservas, servicios) y un chat IA integrado. Actúa como landing
+              operativa sin necesidad de web previa. Incluye chat + contexto del
+              negocio + captación de leads.
+            </div>
+            <span class="canal-badge badge-base">Core del producto</span>
+          </div>
+
+<div class="canal-item">
+            <div class="canal-num">02</div>
+            <div class="canal-title">
+              V2.1: Widget embebible
+            </div>
+            <div class="canal-desc">
+              Para negocios que ya tienen web. Un snippet JS integra el mismo
+              agente dentro de su página. Funciona como extensión del sistema
+              Linktree. Esta versión pasa a ser secundaria en el ecosistema.
+            </div>
+            <span class="canal-badge badge-alt">Versión futura</span>
+          </div>
+
+          <div class="canal-item">
+            <div class="canal-num">03</div>
+            <div class="canal-title">V2.2: WhatsApp add-on (extra)</div>
+            <div class="canal-desc">
+              Integración opcional con WhatsApp Business. Mismo agente, mismo
+              contexto, pero canal externo de alta conversión. Se ofrece como
+              módulo de pago debido al coste de API y valor añadido en
+              conversión.
+            </div>
+            <span class="canal-badge badge-prem">Add-on - extra service</span>
+          </div>
+
+          
+        </div>
+
+        <div class="card">
+          <div class="card-title">Reputation Booster — evolución integrada</div>
+          <p>
+            El sistema aprende de la satisfacción del cliente. Cuando detecta
+            interacción positiva, sugiere o envía automáticamente una solicitud
+            de reseña en Google. En modo asistido, el usuario confirma con un
+            clic. En modo automático, se ejecuta según reglas. Incluye feedback
+            negativo derivado al propietario para evitar reseñas dañinas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="section">
+        <div class="section-label">03 &nbsp; Roadmap por fases</div>
+
+        <div class="phase ph1">
+          <div class="phase-left">
+            <div class="phase-num">Fase 1</div>
+            <div class="phase-title">Linktree + AI Receptionist básico</div>
+            <div class="phase-time">Meses 1 – 3</div>
+          </div>
+          <div class="phase-right">
+            <ul>
+              <li>
+                Micro-página tipo Linktree como canal principal del negocio
+              </li>
+              <li>Chat IA integrado con contexto del negocio</li>
+              <li>
+                Modo asistido: sugerencia de respuestas + envío con un clic
+              </li>
+              <li>Captura de leads estructurados (nombre, motivo, contacto)</li>
+              <li>Aprendizaje inicial de FAQs del negocio</li>
+              <li>
+                Primeros tests con negocios reales sin dependencia de WhatsApp
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-gap"></div>
+
+        <div class="phase ph1">
+          <div class="phase-left">
+            <div class="phase-num">Fase 1b</div>
+            <div class="phase-title">Reputation Booster</div>
+            <div class="phase-time">Meses 1 – 3</div>
+          </div>
+          <div class="phase-right">
+            <ul>
+              <li>
+                Detección de satisfacción mediante análisis de conversación
+              </li>
+              <li>Sugerencia de solicitud de reseña en Google</li>
+              <li>Automatización opcional de envío de review request</li>
+              <li>Panel de impacto: reseñas generadas y tasa de respuesta</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-gap"></div>
+
+        <div class="phase ph2">
+          <div class="phase-left">
+            <div class="phase-num">Fase 2</div>
+            <div class="phase-title">Widget web + WhatsApp add-on</div>
+            <div class="phase-time">Meses 4 – 7</div>
+          </div>
+          <div class="phase-right">
+            <ul>
+              
+              <li>Lanzamiento widget embebible en webs existentes (V2.1)</li>
+              <li>Modo automático progresivo (basado en confianza)</li>
+              <li>Integración básica con agenda (Google Calendar)</li>
+              <li>Integración WhatsApp como módulo premium (V2.2)</li>
+              <li>Unificación del agente en todos los canales</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase-gap"></div>
+
+        <div class="phase ph3">
+          <div class="phase-left">
+            <div class="phase-num">Fase 3</div>
+            <div class="phase-title">Expansión a telefonía (AI Call Agent)</div>
+            <div class="phase-time">Meses 8 – 12</div>
+          </div>
+          <div class="phase-right">
+            <ul>
+              <li>
+                Integración de sistema telefónico con IA (centralita
+                inteligente)
+              </li>
+              <li>Llamadas entrantes atendidas por agente IA</li>
+              <li>Conversión voz → acciones (reservas, FAQs, leads)</li>
+              <li>Unificación de canales: web + WhatsApp + email + teléfono</li>
+              <li>Plataforma como “operador omnicanal del negocio”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="section">
+        <div class="section-label">04 &nbsp; Estructura de pricing</div>
+
+        <div class="pricing">
+          <div class="price-col">
+            <div class="price-name">Starter</div>
+            <div class="price-amount">19€</div>
+            <div class="price-period">/ mes</div>
+            <div class="price-desc">
+              Entrada al sistema con aprendizaje continuo de IA incluido.
+            </div>
+            <ul>
+              <li>Micro-página tipo Linktree</li>
+              <li>Chat IA con sugerencias (modo asistido)</li>
+              <li>Captura de leads</li>
+              <li>Aprendizaje continuo del negocio (incluido)</li>
+              <li>500 conversaciones / mes</li>
+            </ul>
+          </div>
+
+          <div class="price-col featured">
+            <div class="price-name">Pro</div>
+            <div class="price-amount">39€</div>
+            <div class="price-period">/ mes</div>
+            <div class="price-desc">
+              Automatización parcial + reputación + control inteligente.
+            </div>
+            <ul>
+              <li>Todo lo de Starter</li>
+              <li>Reputation Booster incluido</li>
+              <li>Modo automático configurable</li>
+              <li>Agenda básica</li>
+              <li>2.000 conversaciones / mes</li>
+            </ul>
+          </div>
+
+          <div class="price-col">
+            <div class="price-name">Business</div>
+            <div class="price-amount">Custom</div>
+            <div class="price-period">/ mes</div>
+            <div class="price-desc">
+              Sin límite de conversaciones. Pensado para alto volumen.
+            </div>
+            <ul>
+              <li>Sin límite de conversaciones</li>
+              <li>Automatización avanzada multi-canal</li>
+              <li>Modo autónomo progresivo</li>
+              <li>Prioridad de soporte</li>
+              <li>Integraciones avanzadas</li>
+            </ul>
+          </div>
+
+           
+        </div>
+        <div class="card">
+          <div class="card-title">Add-on WhatsApp Business</div>
+          <p>
+            Servicio extra, integra tu modelo con el WhatsApp de la empresa
+          </p>
+          <p>
+            <i
+              >Tiene un coste extra fijo mensual de 30€, se puede incluir en todos los planes</i
+            >
+          </p>
+        </div>
+      </div>
+
+      <!-- Clientes potenciales -->
+      <div class="section">
+        <div class="section-label">05 &nbsp; Clientes potenciales</div>
+
+        <div class="client-row">
+          <div class="client-name">
+            Negocios sin web (alto potencial Linktree)
+          </div>
+          <div class="client-desc">
+            Necesitan presencia digital inmediata. La micro-página sustituye
+            completamente su falta de web y centraliza contacto.
+          </div>
+          <div class="client-tags">
+            <span class="tag gr">rápida venta</span>
+          </div>
+        </div>
+
+        <div class="client-row">
+          <div class="client-name">Peluquerías / estética</div>
+          <div class="client-desc">
+            Alto volumen de mensajes repetitivos. Gran valor en modo asistido →
+            automático progresivo.
+          </div>
+          <div class="client-tags"><span class="tag pu">agenda</span></div>
+        </div>
+
+        <div class="client-row">
+          <div class="client-name">Clínicas y servicios premium</div>
+          <div class="client-desc">
+            Valor alto por cliente. Necesitan control total antes de
+            automatizar.
+          </div>
+          <div class="client-tags"><span class="tag am">alto ticket</span></div>
+        </div>
+
+        <div class="client-row">
+          <div class="client-name">Negocios saturados de WhatsApp</div>
+          <div class="client-desc">
+            Problema crítico: no pueden responder a tiempo. Aquí el ROI es
+            inmediato.
+          </div>
+          <div class="client-tags"><span class="tag gr">urgencia</span></div>
+        </div>
+      </div>
+
+      <!-- Métricas -->
+      <div class="section">
+        <div class="section-label">06 &nbsp; Métricas objetivo — año 1</div>
+
+        <div class="metrics">
+          <div class="metric-item">
+            <div class="metric-value">100+</div>
+            <div class="metric-label">Clientes activos</div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-value">4–7k€</div>
+            <div class="metric-label">MRR mes 12</div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-value">40€</div>
+            <div class="metric-label">Ticket medio / mes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-block">
+        <div class="cta-title">Principio clave de ejecución</div>
+        <p>
+          El producto debe empezar siendo
+          <strong>asistido (human-in-the-loop)</strong>, no autónomo. Primero
+          sugerir respuestas. Luego permitir envío con un clic. Solo después
+          activar automatización parcial. Esto reduce fricción de adopción y
+          aumenta confianza del negocio. WhatsApp y teléfono son extensiones
+          futuras, no dependencias iniciales.
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="doc-footer">
+        <span>BizAgent — Ficha propuesta v1.2</span>
+        <span>Confidencial · 2025</span>
+      </div>
+    </div>
+  </body>
+</html>
